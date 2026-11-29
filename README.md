@@ -1,198 +1,173 @@
 # Plataforma de Administración de Catálogo de Productos
 
-## Descripción general
+Aplicación web full stack para la administración de un catálogo de productos, gestión de usuarios, panel de métricas y reportes de inventario, con autenticación mediante JWT.
 
-Aplicación web desarrollada para administrar un catálogo de productos. Permite gestionar productos y usuarios, consultar información desde un panel principal y generar reportes de inventario.
+Las respuestas a las preguntas teóricas de la prueba se encuentran en [RESPUESTAS.md](./RESPUESTAS.md).
 
-El proyecto cuenta con un sistema de autenticación mediante JWT y una API REST desarrollada con Django REST Framework.
+## Stack tecnológico
 
-## Tecnologías utilizadas
-
-### Frontend
-- React
-- TypeScript
-- Vite
-- React Router
-- Axios
-- Bootstrap 5
-
-### Backend
-- Python
-- Django
-- Django REST Framework
-- Simple JWT
-- django-cors-headers
-
-### Base de datos
-- PostgreSQL
+* **Frontend:** React, TypeScript, Vite, React Router, Axios, Bootstrap 5.
+* **Backend:** Python, Django, Django REST Framework, SimpleJWT, django-cors-headers.
+* **Base de datos:** PostgreSQL.
 
 ## Estructura del proyecto
-prueba-productos/
-│
-├── backend/
-│   ├── accounts/
-│   ├── products/
-│   ├── config/
+
+```text
+.
+├── backend/                # API REST en Django + DRF
+│   ├── accounts/           # Autenticación JWT, registro y CRUD de usuarios
+│   ├── products/           # Modelo Producto, CRUD, validaciones y reportes
+│   ├── config/             # Configuración principal y router de DRF
+│   ├── .env.example
 │   ├── manage.py
 │   └── requirements.txt
-│
-├── frontend/
+├── frontend/               # Aplicación SPA en React + TypeScript
 │   ├── src/
-│   │   ├── api/
-│   │   ├── components/
-│   │   ├── context/
-│   │   ├── pages/
-│   │   ├── types/
-│   │   └── utils/
+│   │   ├── api/            # Cliente Axios con interceptores JWT y endpoints
+│   │   ├── components/     # Layout y protección de rutas
+│   │   ├── context/        # Estado global de sesión
+│   │   ├── pages/          # Login, Registro, Dashboard, Productos, Usuarios, Reportes
+│   │   ├── types/          # Interfaces TypeScript (Producto, Usuario, Reportes)
+│   │   └── utils/          # Formato moneda MXN, fechas y manejo de errores
 │   ├── .env.example
 │   └── package.json
-│
-└── README.md
-
+├── .gitignore
+├── README.md
+└── RESPUESTAS.md
+```
 
 ## Requisitos previos
-Antes de ejecutar el proyecto, es necesario contar con:
-- Python 3.10 o superior.
-- Node.js y npm.
-- PostgreSQL.
-- Visual Studio Code (recomendado).
 
-## Instalación y configuración
+* Python 3.10 o superior
+* Node.js 18 o superior y npm
+* PostgreSQL en ejecución
 
-### 1. Configurar el backend
-Abrir una terminal de PowerShell y acceder a la carpeta del backend:
-- cd backend
+## Instalación y ejecución en local
 
-Crear el entorno virtual:
-- python -m venv venv
+### 1. Crear la base de datos en PostgreSQL
 
+Accede a `psql` o pgAdmin y crea la base de datos:
 
-Activar el entorno virtual:
-- .\venv\Scripts\Activate.ps1
+```sql
+CREATE DATABASE catalogo_db;
+```
 
+### 2. Configurar y levantar el Backend
 
-Instalar las dependencias:
-- pip install -r requirements.txt
+Abre una terminal en `backend/`:
 
+```powershell
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
 
-### 2. Configurar la base de datos
+Crea el archivo `backend/.env` tomando como base `backend/.env.example`:
 
-Crear una base de datos en PostgreSQL con el nombre:
-- CREATE DATABASE catalogo_db;
-
-
-Configurar las variables de entorno del backend en un archivo `.env`:
-
-SECRET_KEY=tu_clave_secreta
+```env
+SECRET_KEY=tu-clave-secreta-local
 DEBUG=True
-ALLOWED_HOSTS=127.0.0.1,localhost
+ALLOWED_HOSTS=localhost,127.0.0.1
 
 DB_NAME=catalogo_db
 DB_USER=postgres
-DB_PASSWORD=tu_contraseña
+DB_PASSWORD=tu_password_postgres
 DB_HOST=localhost
 DB_PORT=5432
 
-CORS_ALLOWED_ORIGINS=http://localhost:5173
+CORS_ALLOWED_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
+```
 
+Aplica las migraciones y arranca el servidor de desarrollo:
 
-Sustituir los valores de ejemplo por la configuración correspondiente al entorno local. No compartir el archivo `.env` ni subirlo al repositorio.
+```powershell
+python manage.py migrate
+python manage.py runserver
+```
 
-### 3. Ejecutar las migraciones
+La API quedará disponible en `http://127.0.0.1:8000/api/`.
 
-Desde la carpeta `backend`, ejecutar:
-- python manage.py migrate
+### 3. Configurar y levantar el Frontend
 
-### 4. Iniciar el servidor backend
-- python manage.py runserver
+Abre una segunda terminal en `frontend/`:
 
-
-El backend estará disponible en:
-http://127.0.0.1:8000/
-
-
-### 5. Configurar el frontend
-
-Abrir una segunda terminal de PowerShell y acceder a la carpeta del frontend:
-- cd frontend
-
-Instalar las dependencias:
-- npm install
-
-Crear un archivo `.env` dentro de la carpeta `frontend` con la siguiente variable:
-VITE_API_URL=http://127.0.0.1:8000/api
-
-
-### 6. Iniciar el servidor frontend
-- npm run dev
-
-La aplicación estará disponible en:
-http://localhost:5173/
-
-
-## Funcionalidades principales
-### Autenticación
-- Inicio de sesión mediante JWT.
-- Registro de usuarios.
-- Protección de rutas.
-- Administración de sesión y cierre de sesión.
-
-### Productos
-- Registro de productos.
-- Consulta del catálogo.
-- Edición de información.
-- Eliminación de productos.
-- Control de precios, categorías, existencias y estados.
-
-### Usuarios
-- Registro y consulta de usuarios.
-- Edición de información.
-- Activación y desactivación de cuentas.
-- Protección de la cuenta administrativa.
-
-### Dashboard
-- Consulta de indicadores generales.
-- Accesos rápidos a las principales secciones.
-
-### Reportes
-- Productos agrupados por categoría.
-- Consulta de inventario.
-- Identificación de productos con bajo stock.
-- Resumen de productos por estado.
-
-## Construcción para producción
-### Backend
-
-Para desplegar el backend, se debe utilizar un servicio compatible con Django y PostgreSQL.
-
-### Configurar las variables de entorno correspondientes al servidor:
-
-- `SECRET_KEY`
-- `DEBUG=False`
-- `ALLOWED_HOSTS`
-- `CORS_ALLOWED_ORIGINS`
-- Variables de conexión a PostgreSQL.
-
-Instalar las dependencias, ejecutar las migraciones y configurar el servidor de aplicación correspondiente.
-
-### Frontend
-El frontend puede desplegarse en servicios compatibles con aplicaciones Vite, como Vercel, Netlify o Cloudflare Pages.
-
-Configurar la variable de entorno:
-
-VITE_API_URL=https://tu-dominio-backend.com/api
-
-
-Instalar dependencias y generar la versión de producción:
-powershell
+```powershell
 npm install
-npm run build
+```
 
+Crea el archivo `frontend/.env` tomando como base `frontend/.env.example`:
 
-Los archivos generados estarán disponibles en la carpeta `dist`.
-Configurar el servicio de alojamiento para servir la aplicación y permitir la navegación entre sus rutas.
+```env
+VITE_API_URL=http://127.0.0.1:8000/api
+```
 
-## Autor
-Proyecto desarrollado como parte de una prueba técnica de desarrollo web Full Stack.
-Ing. Ederlin Ruiz Angeles
+Inicia el servidor de desarrollo:
+
+```powershell
+npm run dev
+```
+
+La aplicación web quedará disponible en `http://localhost:5173/`.
+
+## Endpoints principales de la API
+
+### Autenticación (públicos)
+* `POST /api/auth/register/` — Registro de un nuevo usuario.
+* `POST /api/auth/login/` — Inicio de sesión; devuelve `access`, `refresh` y `user`.
+* `POST /api/auth/refresh/` — Renueva el `access` token.
+
+### Productos (protegidos con Bearer JWT)
+* `GET /api/productos/` — Listado paginado (filtros opcionales: `search`, `estado`, `categoria`).
+* `POST /api/productos/` — Crear producto.
+* `GET /api/productos/{id}/` — Consultar producto por ID.
+* `PUT /api/productos/{id}/` — Actualizar producto completo.
+* `PATCH /api/productos/{id}/` — Actualización parcial.
+* `DELETE /api/productos/{id}/` — Eliminar producto.
+* `GET /api/productos/reportes/` — Resumen general, agrupación por categoría y productos con stock bajo.
+
+### Usuarios (protegidos con Bearer JWT)
+* `GET /api/usuarios/` — Listado paginado (filtros opcionales: `search`, `is_active`).
+* `POST /api/usuarios/` — Alta de usuario desde panel administrativo.
+* `GET /api/usuarios/{id}/` — Consultar usuario por ID.
+* `PUT /api/usuarios/{id}/` — Editar usuario.
+* `PATCH /api/usuarios/{id}/` — Edición parcial.
+* `PATCH /api/usuarios/{id}/toggle-estado/` — Activar o desactivar usuario sin eliminarlo.
+* `DELETE /api/usuarios/{id}/` — Eliminar usuario.
+* `GET /api/usuarios/me/` — Obtener datos del usuario autenticado.
+
+## Guía de deploy a producción
+
+### 1. Base de datos
+Provisiona una instancia PostgreSQL administrada (por ejemplo en Render, Railway, Neon o AWS RDS) y obtén las credenciales de conexión (`DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST`, `DB_PORT`).
+
+### 2. Backend (Django + Gunicorn)
+1. Instala `gunicorn` (y agrega `gunicorn` a `requirements.txt` si la plataforma no lo incluye por defecto).
+2. Configura las variables de entorno en el servidor productivo:
+   * `DEBUG=False`
+   * `SECRET_KEY=<clave-larga-aleatoria>`
+   * `ALLOWED_HOSTS=<tu-dominio-backend.com>`
+   * `CORS_ALLOWED_ORIGINS=https://<tu-dominio-frontend.com>`
+   * Variables `DB_*` de tu PostgreSQL en la nube.
+3. En el comando de build/release del servidor ejecuta:
+   ```bash
+   pip install -r requirements.txt
+   python manage.py migrate
+   ```
+4. Inicia la aplicación con:
+   ```bash
+   gunicorn config.wsgi:application --bind 0.0.0.0:$PORT
+   ```
+
+### 3. Frontend (React + Vite)
+1. Configura la variable de entorno en la plataforma de hosting (Vercel, Netlify o Cloudflare Pages):
+   ```env
+   VITE_API_URL=https://<tu-dominio-backend.com>/api
+   ```
+2. Ejecuta el build de producción:
+   ```bash
+   npm install
+   npm run build
+   ```
+3. Publica la carpeta generada `frontend/dist/`.
+4. Configura una regla de redirección SPA (`/* -> /index.html` con estado `200`) para que las rutas directas de React Router funcionen al recargar la página.
 
