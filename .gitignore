@@ -1,0 +1,25 @@
+.env
+.env.*
+!.env.example
+
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+*.sqlite3
+
+node_modules/
+dist/
+*.local
+
+.vscode/
+.DS_Store
+Thumbs.db
+# Archivos temporales y respaldos
+*.log
+*.bak
+*.swp
+*.tmp
+
+# Archivos del sistema
+desktop.ini
